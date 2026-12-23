@@ -634,6 +634,10 @@ the `upstream` remote and merged in as it moves.
     content resolver cannot open. Scheme-less paths are decoded straight from the file.
   - Sync log keeps 300 lines instead of 50.
 
+- Never sleeps while charging (claudi.38): while the app is in front and the tablet is plugged in,
+  the window keeps the screen on (`KeepAwakeWhilePlugged`), so the Boox never goes to sleep; the
+  Boox OS has no setting for that. Unplugged, the normal sleep timer applies again.
+
 Build: `./gradlew assembleRelease` with `STORE_FILE`/`STORE_PASSWORD`/`KEY_ALIAS`/`KEY_PASSWORD`
 set (own keystore; the APK is not installable over the upstream build, uninstall that first —
 notebooks live in `Documents/notabledb` and survive, sync credentials must be re-entered).

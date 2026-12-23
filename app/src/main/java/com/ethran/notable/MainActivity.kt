@@ -56,6 +56,7 @@ import com.ethran.notable.ui.components.NotableApp
 import com.ethran.notable.ui.components.crashLogsAsText
 import com.ethran.notable.ui.theme.InkaTheme
 import com.ethran.notable.utils.AppResumeClock
+import com.ethran.notable.utils.KeepAwakeWhilePlugged
 import com.ethran.notable.utils.hasUsableStorage
 import com.onyx.android.sdk.api.device.epd.EpdController
 import dagger.hilt.android.AndroidEntryPoint
@@ -131,6 +132,7 @@ class MainActivity : ComponentActivity() {
 
         trackSystemGestureBlocking()
         trackForegroundSync()
+        lifecycle.addObserver(KeepAwakeWhilePlugged(this))
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {

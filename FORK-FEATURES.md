@@ -37,6 +37,8 @@ Die Brücke auf mike verlässt sich darauf. Bricht etwas davon, gehen Seiten ver
 - **Gesten**: Zwei-Finger-Wischen, „Zurück zum Start“ und „Senden“ als Gesten-Aktionen, Finger-Halten abschaltbar, Tasten/Seitenwischen blättern, feste Seiten ohne Scrollen.
 - **Bezeichnungen**: „Scratch notes“, „Workspace“, „Today“; Ordnerleiste statt Brotkrumen-Pfad (claudi.7/8).
 
+- **Am Strom kein Ruhezustand** (claudi.38, `utils/KeepAwakeWhilePlugged`): solange die App vorne ist und ein Netzteil steckt, `FLAG_KEEP_SCREEN_ON`; abgesteckt normaler Schlaf-Timer. Das Boox-OS hat dafür keine Einstellung. ⚠ `MainActivity.onCreate`
+
 ## 4. Sync-Robustheit
 
 - **Passwort** wird nie gelöscht, einmal pro Prozess entschlüsselt, nie mit neuem Schlüssel; Diagnose-Log auf dem Server (claudi.10, .12). ⚠ `Kv`, `SettingsViewModel`, `SyncOrchestrator` — seit claudi.33 upstreams einziger Schreibweg `updateSyncSettings` plus unser `passwordMemo` und die Diagnose.
