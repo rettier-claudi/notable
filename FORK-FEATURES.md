@@ -37,7 +37,7 @@ Die Brücke auf mike verlässt sich darauf. Bricht etwas davon, gehen Seiten ver
 - **Gesten**: Zwei-Finger-Wischen, „Zurück zum Start“ und „Senden“ als Gesten-Aktionen, Finger-Halten abschaltbar, Tasten/Seitenwischen blättern, feste Seiten ohne Scrollen.
 - **Bezeichnungen**: „Scratch notes“, „Workspace“, „Today“; Ordnerleiste statt Brotkrumen-Pfad (claudi.7/8).
 
-- **Am Strom kein Ruhezustand** (claudi.38, `utils/KeepAwakeWhilePlugged`): solange die App vorne ist und ein Netzteil steckt, `FLAG_KEEP_SCREEN_ON`; abgesteckt normaler Schlaf-Timer. Das Boox-OS hat dafür keine Einstellung. ⚠ `MainActivity.onCreate`
+- **Am Strom kein Ruhezustand** (claudi.38, `utils/KeepAwakeWhilePlugged`): solange die App vorne ist und ein Netzteil steckt, `FLAG_KEEP_SCREEN_ON`; abgesteckt normaler Schlaf-Timer. Das Boox-OS hat dafür keine Einstellung. claudi.39: Boox lässt den Fenster-Wake-Lock nach genau 90 min fallen (Log 23.12.), darum am Strom alle 60 min Flag löschen und nach 2 s neu setzen. ⚠ `MainActivity.onCreate`
 
 ## 4. Sync-Robustheit
 

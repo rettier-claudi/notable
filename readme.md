@@ -637,6 +637,9 @@ the `upstream` remote and merged in as it moves.
 - Never sleeps while charging (claudi.38): while the app is in front and the tablet is plugged in,
   the window keeps the screen on (`KeepAwakeWhilePlugged`), so the Boox never goes to sleep; the
   Boox OS has no setting for that. Unplugged, the normal sleep timer applies again.
+  claudi.39: the Boox OS drops the window's wake lock after exactly 90 minutes even though the flag
+  is still set, so while plugged in the flag is cleared and set again every 60 minutes (2 s gap,
+  harmless because the lock is on-after-release).
 
 Build: `./gradlew assembleRelease` with `STORE_FILE`/`STORE_PASSWORD`/`KEY_ALIAS`/`KEY_PASSWORD`
 set (own keystore; the APK is not installable over the upstream build, uninstall that first —
